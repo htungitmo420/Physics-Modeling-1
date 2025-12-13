@@ -9,6 +9,25 @@ var collisionCount = 0;
 var canvasWidth = 1400;
 var floorY = 200; // Floor position
 
+// Load sound effect
+var hitSound = new Audio('sound/hit.mp3');
+var soundPool = [];
+var soundPoolSize = 10;
+var currentSoundIndex = 0;
+
+for (var i = 0; i < soundPoolSize; i++) {
+    var sound = new Audio('sound/hit.mp3');
+    sound.volume = 0.25;
+    sound.playbackRate = 3.0;
+    soundPool.push(sound);
+}
+
+function playHitSound() {
+    soundPool[currentSoundIndex].currentTime = 0;
+    soundPool[currentSoundIndex].play().catch(e => console.log('Audio play failed:', e));
+    currentSoundIndex = (currentSoundIndex + 1) % soundPoolSize;
+}
+
 class Body {
     constructor(position, mass, velocity){
         this.position = position;
@@ -70,6 +89,8 @@ function OnElasticCollisionWithObject(obj1, obj2){
                 
                 // Count collision
                 collisionCount++;
+
+                playHitSound();
                 
                 // Record collision frame
                 obj1.lastObjectCollisionFrame = frameCounter;
@@ -128,6 +149,7 @@ function OnElasticCollisionWithLeftWall(obj){
             
             // Record collision frame
             obj.lastWallCollisionFrame = frameCounter;
+            playHitSound();
         }
         
         // Fix position
@@ -161,7 +183,7 @@ function OnInelasticCollisionWithWall(obj){
 }
 
 const obj1 = new Body(150, 1, 0);
-const obj2 = new Body(850, 100, -2);
+const obj2 = new Body(400, 100, -2);
 
 obj1.color = "#ff0000";
 obj2.color = "#0000ff";
@@ -174,7 +196,7 @@ function resetSimulation() {
     frameCounter = 0;
     collisionCountDisplay.textContent = collisionCount;
     obj1.position = 150;
-    obj2.position = 850;
+    obj2.position = 400;
     obj1.velocity = 0;
     obj2.velocity = 0;
     obj1.lastWallCollisionFrame = -100;
@@ -182,7 +204,7 @@ function resetSimulation() {
     obj2.lastWallCollisionFrame = -100;
     obj2.lastObjectCollisionFrame = -100;
     velocity1_input.value = 0;
-    velocity2_input.value = 0;
+    velocity2_input.value = -2;
 }
 
 function updateScreen(){
@@ -229,8 +251,7 @@ function updateScreen(){
                 // Then check object-object collision
                 OnElasticCollisionWithObject(obj1, obj2);
             }
-            
-            // No right wall in Galperin mode
+
             // Objects can escape to the right
         }
         else {
