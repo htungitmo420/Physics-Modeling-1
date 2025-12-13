@@ -1,20 +1,20 @@
 # Physics Modeling - Galperin's Billiard Ball Simulation
 
-Mô phỏng va chạm đàn hồi của Galperin để tính số Pi thông qua số lần va chạm.
+Galperin's elastic collision simulation to calculate Pi through counting collisions.
 
 🔗 **Live Demo**: [https://htungitmo420.github.io/Physics-Modeling-1/](https://htungitmo420.github.io/Physics-Modeling-1/)
 
-## Giới thiệu
+## Introduction
 
-Đây là một mô phỏng vật lý trực quan về **Galperin's Billiard Ball Problem** - một phương pháp độc đáo để tính số Pi thông qua đếm số lần va chạm đàn hồi giữa hai vật thể có khối lượng khác nhau.
+This is a visual physics simulation of **Galperin's Billiard Ball Problem** - a unique method to calculate Pi by counting elastic collisions between two objects with different masses.
 
-### Nguyên lý hoạt động
+### How It Works
 
-Khi khối lượng của vật 2 bằng $100^n$ lần khối lượng vật 1, số lần va chạm sẽ bắt đầu bằng các chữ số của Pi:
+When the mass of object 2 equals $100^n$ times the mass of object 1, the number of collisions will start with the digits of Pi:
 
-- $m_2 = 100 \times m_1$ → 31 va chạm (3.1...)
-- $m_2 = 10000 \times m_1$ → 314 va chạm (3.14...)
-- $m_2 = 1000000 \times m_1$ → 3141 va chạm (3.141...)
+- $m_2 = 100 \times m_1$ → 31 collisions (3.1...)
+- $m_2 = 10000 \times m_1$ → 314 collisions (3.14...)
+- $m_2 = 1000000 \times m_1$ → 3141 collisions (3.141...)
 
 ![alt text](Presentation/images/image.png/)
 
@@ -22,30 +22,30 @@ Khi khối lượng của vật 2 bằng $100^n$ lần khối lượng vật 1, 
 
 ![alt text](Presentation/images/image2.png)
 
-## Tính năng
+## Features
 
-- Mô phỏng va chạm đàn hồi chính xác
-- Hiển thị số lần va chạm real-time
-- Điều chỉnh khối lượng và vận tốc ban đầu (Khối lượng tối đa là 1M)
-- Chế độ va chạm đàn hồi và không đàn hồi
+- Accurate elastic collision simulation
+- Real-time collision count display
+- Adjust mass and initial velocity (Maximum mass is 1M)
+- Elastic and inelastic collision modes
 
-## Hướng dẫn sử dụng
+## Usage Guide
 
-1. **Khởi tạo giá trị**:
+1. **Initialize values**:
 
-   - Nhập khối lượng cho vật 1 và vật 2
-   - Đặt vận tốc ban đầu (vật 1 thường = 0, vật 2 < 0)
-   - Chọn màu sắc cho mỗi vật
+   - Enter mass for object 1 and object 2
+   - Set initial velocity (object 1 usually = 0, object 2 < 0)
+   - Choose color for each object
 
-2. **Chạy mô phỏng**:
+2. **Run simulation**:
 
-   - Nhấn nút **Start** để bắt đầu
-   - Nhấn **Stop** để tạm dừng
-   - Nhấn **Reset** để thiết lập lại
+   - Press **Start** button to begin
+   - Press **Stop** to pause
+   - Press **Reset** to restart
 
-- [UPD 13/12/2025] > Hiện xảy ra một số lỗi nếu cho vận tốc quá nhanh (hãy để vật 2 vận tốc là -2 để có thể mô phỏng **chính xác** nhất)
+- [UPD 13/12/2025] > Currently there are some errors if velocity is too fast (set object 2 velocity to -2 for the most **accurate** simulation)
 
-## Tham khảo
+## References
 
 - [3Blue1Brown - Pi hiding in prime regularities](https://www.youtube.com/watch?v=HEfHFsfGXjs)
 - [Galperin, G. (2003) - Playing pool with π](https://www.maths.tcd.ie/~lebed/Galperin.%20Playing%20pool%20with%20pi.pdf)
